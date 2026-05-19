@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>PA#1 - Anaglyph Stereo</title>
+    <style>
+        body {
+            background-color: #f7f7f7; 
+            color: #333333; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            margin: 0;
+        }
+        h2 {
+            color: #007bff; 
+            border-bottom: 2px solid #cccccc;
+            padding-bottom: 3px;
+            font-weight: 300; 
+        }
+        #controls {
+            margin: 10px 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            background: #eee;
+            padding: 10px;
+            border-radius: 6px;
+            width: 800px;
+        }
+        .control-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .control-group label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        #canvas-holder {
+            position: relative;
+            padding: 10px;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff;
+        }
+        #webglcanvas {
+            display: block;
+            border: 3px solid #007bff; 
+        }
+    </style>
+
+    <script src="./Utils/trackball-rotator.js"></script>
+    <script src="./Utils/m4.js"></script>
+    <script src="./shader.gpu"></script>
+    <script src="./Model.js"></script>
+    <script src="./main.js"></script>
+</head>
+<body onload="init()">
+
+<h2>Surface of revolution of parabola of arbitrary position. Варіант 1</h2>
+
+<div id="controls">
+    <div class="control-group">
+        <label for="eyeSep">Eye Separation:</label>
+        <input type="range" id="eyeSep" min="0" max="0.5" step="0.01" value="0.06">
+        <span id="eyeSepVal">0.06</span>
+    </div>
+    <div class="control-group">
+        <label for="fov">Field of View (FOV °):</label>
+        <input type="range" id="fov" min="10" max="100" step="1" value="45">
+        <span id="fovVal">45</span>
+    </div>
+    <div class="control-group">
+        <label for="nearClip">Near Clipping:</label>
+        <input type="range" id="nearClip" min="1" max="15" step="0.5" value="4">
+        <span id="nearClipVal">4</span>
+    </div>
+    <div class="control-group">
+        <label for="convergence">Convergence:</label>
+        <input type="range" id="convergence" min="5" max="30" step="0.5" value="10">
+        <span id="convergenceVal">10</span>
+    </div>
+</div>
+
+<div id="canvas-holder">
+   <canvas width="800" height="800" id="webglcanvas"></canvas>
+</div>
+
+<video id="webcam" autoplay playsinline style="display:none;"></video>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+// Vertex shader
+const vertexShaderSource = `
+attribute vec3 vertex;
+attribute vec2 texCoord;
+varying vec2 vTexCoord;
+uniform mat4 ModelViewProjectionMatrix;
+
+void main() {
+    vTexCoord = texCoord;
+    gl_Position = ModelViewProjectionMatrix * vec4(vertex, 1.0);
+}`;
+
+// Fragment shader
+const fragmentShaderSource = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+   precision highp float;
+#else
+   precision mediump float;
+#endif
+
+varying vec2 vTexCoord;
+uniform vec4 color;
+uniform int useTexture;
+uniform sampler2D uTexture;
+
+void main() {
+    if (useTexture == 1) {
+        gl_FragColor = texture2D(uTexture, vTexCoord);
+    } else {
+        gl_FragColor = color;
+    }
+}`;
